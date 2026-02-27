@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Blog Stories | SoftBlog</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eca69c",
+                        "primary-dark": "#d98e84",
+                        "background-light": "#f9f5f1",
+                        "background-dark": "#2b3640",
+                        "text-light": "#201413",
+                        "text-dark": "#ffffff",
+                        "soft-gray": "#c0c5ca",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft-light': '9px 9px 16px #dcd9d5, -9px -9px 16px #ffffff',
+                        'soft-light-pressed': 'inset 6px 6px 10px #dcd9d5, inset -6px -6px 10px #ffffff',
+                        'soft-dark': '9px 9px 16px #242d36, -9px -9px 16px #323f4a',
+                        'soft-dark-pressed': 'inset 6px 6px 10px #242d36, inset -6px -6px 10px #323f4a',
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Custom Utilities matching Index theme */
+        .bg-background-soft {
+            @apply bg-background-light dark:bg-background-dark;
+        }
+        .shadow-neu-flat {
+            @apply shadow-soft-light dark:shadow-soft-dark;
+        }
+        .shadow-neu-flat-sm {
+            @apply shadow-soft-light dark:shadow-soft-dark;
+        }
+        .shadow-neu-pressed {
+            @apply shadow-soft-light-pressed dark:shadow-soft-dark-pressed;
+        }
+        .shadow-neu-pressed-sm {
+            @apply shadow-soft-light-pressed dark:shadow-soft-dark-pressed;
+        }
+        .shadow-neu-float {
+            @apply shadow-xl transition-shadow; /* Use generic shadow-xl for float state */
+        }
+
+        .mask-gradient {
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-text-light dark:text-text-dark antialiased selection:bg-primary selection:text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 py-6 w-full flex justify-center pointer-events-none">
+        <div
+            class="pointer-events-auto bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark rounded-full px-6 py-3 flex items-center justify-between gap-8 max-w-5xl w-full border border-white/20 dark:border-white/5 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">architecture</span>
+                </div>
+                <h1 class="font-bold text-xl tracking-tight">SoftBlog</h1>
+            </div>
+            <!-- Desktop Links -->
+            <div
+                class="hidden md:flex items-center gap-1 bg-background-light dark:bg-background-dark shadow-soft-light-pressed dark:shadow-soft-dark-pressed rounded-full px-2 py-1">
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="index.html">Home</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium hover:text-primary transition-colors bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark text-primary"
+                    href="stories.html">Blog</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="about.html">About</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <button
+                    class="hidden sm:flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-primary transition-colors shadow-soft-light dark:shadow-soft-dark active:shadow-soft-light-pressed dark:active:shadow-soft-dark-pressed">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </button>
+                <button
+                    class="bg-primary hover:bg-primary-dark text-[#201413] px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/30 active:scale-95 transition-all">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Layout -->
+    <main class="flex-grow pt-32 px-4 md:px-8 pb-12 flex flex-col items-center w-full">
+        <!-- Stories Content -->
+        <div class="w-full max-w-[1200px] flex flex-col gap-12">
+            <section class="flex flex-col items-center justify-center gap-8 text-center max-w-3xl mx-auto w-full">
+                <div class="flex flex-col gap-3">
+                    <h1
+                        class="text-4xl md:text-5xl font-display font-black text-text-light dark:text-white tracking-tight">
+                        Explore Stories
+                    </h1>
+                    <p class="text-gray-500 dark:text-gray-400 font-body text-lg">
+                        Curated insights on Design, Tech, and the Digital Lifestyle.
+                    </p>
+                </div>
+                <div class="w-full relative group">
+                    <div
+                        class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors duration-300">
+                        <span class="material-symbols-outlined text-2xl">search</span>
+                    </div>
+                    <input
+                        class="w-full h-16 pl-14 pr-6 rounded-2xl bg-background-light dark:bg-background-dark text-text-light dark:text-white placeholder-gray-400 font-medium text-lg outline-none border-none shadow-neu-pressed focus:shadow-[inset_6px_6px_12px_#dcd9d5,inset_-6px_-6px_10px_#ffffff] dark:focus:shadow-[inset_6px_6px_10px_#242d36,inset_-6px_-6px_10px_#323f4a] transition-all duration-300"
+                        placeholder="Search articles or topics..." type="text" />
+                </div>
+            </section>
+            <section class="w-full overflow-hidden">
+                <div class="flex gap-4 pb-8 pt-4 overflow-x-auto no-scrollbar justify-start md:justify-center px-4">
+                    <button
+                        class="shrink-0 h-11 px-6 rounded-full bg-background-light dark:bg-background-dark shadow-neu-pressed-sm text-primary font-bold text-sm flex items-center gap-2 border border-primary/5">
+                        <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                        All Posts
+                    </button>
+                    <button
+                        class="shrink-0 h-11 px-6 rounded-full bg-background-soft shadow-neu-flat-sm text-gray-500 hover:text-text-light dark:hover:text-white font-medium text-sm flex items-center gap-2 hover:-translate-y-0.5 active:shadow-neu-pressed-sm active:translate-y-0 transition-all duration-300">
+                        <span class="material-symbols-outlined text-[18px]">design_services</span>
+                        Design
+                    </button>
+                    <button
+                        class="shrink-0 h-11 px-6 rounded-full bg-background-soft shadow-neu-flat-sm text-gray-500 hover:text-text-light dark:hover:text-white font-medium text-sm flex items-center gap-2 hover:-translate-y-0.5 active:shadow-neu-pressed-sm active:translate-y-0 transition-all duration-300">
+                        <span class="material-symbols-outlined text-[18px]">terminal</span>
+                        Tech
+                    </button>
+                    <button
+                        class="shrink-0 h-11 px-6 rounded-full bg-background-soft shadow-neu-flat-sm text-gray-500 hover:text-text-light dark:hover:text-white font-medium text-sm flex items-center gap-2 hover:-translate-y-0.5 active:shadow-neu-pressed-sm active:translate-y-0 transition-all duration-300">
+                        <span class="material-symbols-outlined text-[18px]">psychology</span>
+                        Productivity
+                    </button>
+                    <button
+                        class="shrink-0 h-11 px-6 rounded-full bg-background-soft shadow-neu-flat-sm text-gray-500 hover:text-text-light dark:hover:text-white font-medium text-sm flex items-center gap-2 hover:-translate-y-0.5 active:shadow-neu-pressed-sm active:translate-y-0 transition-all duration-300">
+                        <span class="material-symbols-outlined text-[18px]">coffee</span>
+                        Lifestyle
+                    </button>
+                </div>
+            </section>
+            <section class="flex flex-col gap-12">
+                <article
+                    class="group relative flex flex-col md:flex-row gap-8 p-6 md:p-8 rounded-3xl bg-background-soft shadow-neu-flat hover:shadow-neu-float transition-all duration-500 ease-out">
+                    <div
+                        class="w-full md:w-5/12 shrink-0 h-64 md:h-72 relative overflow-hidden rounded-2xl shadow-inner">
+                        <img alt="Abstract flowing liquid shapes in dark blue and apricot lighting"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzyiXyEM_d2xjbtCZKS7y0pmF-VFa2DH_V_gwQIoJGSts_OtfZ6AJgH-LRLJXysygY6pUjJEqUG7-evXww96S9gg-sUb79qHz21LG-Y4uIK1MymSjz-PWibVnk6zZgGmn1KR6IZG8sWxyfgT8VNJXYlYU5TC1OeELYQYUaacXEc76IjLeJx6-4mi7Lt49Q0QcH-tPheMD4BEa9k8057DBZsmsF73DOxCeql7XRjgcUkixkV1GlE1dZ6Y1VCt_PYUFfBouHffV_Arc" />
+                    </div>
+                    <div class="flex flex-col justify-center flex-1 gap-4">
+                        <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-primary/80">
+                            <span class="bg-primary/10 px-3 py-1 rounded-full border border-primary/10">Design</span>
+                            <span class="text-gray-400">Oct 24, 2024</span>
+                        </div>
+                        <h3
+                            class="text-2xl md:text-3xl font-display font-bold text-text-light dark:text-white leading-tight group-hover:text-primary transition-colors duration-300">
+                            The Renaissance of Soft UI
+                        </h3>
+                        <p class="text-gray-500 dark:text-gray-400 font-body leading-relaxed line-clamp-3">
+                            Neumorphism is making a calculated comeback. By stripping away the excesses of 2020 and
+                            focusing
+                            on accessibility and subtle depth, designers are creating interfaces that feel remarkably
+                            tactile.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-3">
+                                <div class="size-9 rounded-full bg-background-soft shadow-neu-flat-sm p-0.5">
+                                    <img alt="Portrait of Sarah Jenkins" class="w-full h-full object-cover rounded-full"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlV7mV2AWOIRjM1Wg0S2dTzxOolvG2W9k_IT4kR8vLmNeCP10MwwSuwUMJROR4qo_sOsTgo5hFnUqSIyhrnARBVSHE-zwLogRu2rVZHmqIuKySworQjyuYmZwChg58cilS1YUlj3ginwOUez23GFJ4C1aGL6ME-GwqWYUsadclftlDUrRXdXyXh1Kx4xQJ2joiPbPkvFaauRFXYBijDTml_vlrbFT8BTdve4AlbwY3uEDeSE4EuIrbNMjHGOzj2BHxTI1e5voinIc" />
+                                </div>
+                                <span class="text-sm font-semibold text-gray-600 dark:text-gray-300">Sarah
+                                    Jenkins</span>
+                            </div>
+                            <a class="inline-flex items-center justify-center size-11 rounded-full bg-background-soft shadow-neu-flat-sm text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300"
+                                href="blog-details.html">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="group relative flex flex-col md:flex-row gap-8 p-6 md:p-8 rounded-3xl bg-background-soft shadow-neu-flat hover:shadow-neu-float transition-all duration-500 ease-out">
+                    <div
+                        class="w-full md:w-5/12 shrink-0 h-64 md:h-72 relative overflow-hidden rounded-2xl shadow-inner">
+                        <img alt="Minimalist laptop setup"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX1ZPWgaCns6eVYJDAIN2_0kLXuFE5WoaWm1U12DBZlaKwRzT1XQoVCJTJ3baMU8iLhfmsyk7X6FeYtG1ZgNcmP-XQM0s4pqvYX4GqCDYN1noqdY50-X9uwISyykS9ZrSDXyZ6bKc8RDuO4Iz54a43082hKX6gpyI5rjyF_gRdh8O6Hl6Z-hlw8sX0ZpJuAAw6U7sKP0cip7UQAGatNEcvx3gTrIfVupYJXdnxsCwwVRYKs3xQ_-x3yUldZCjagYB0yAQbJK5jNjw" />
+                    </div>
+                    <div class="flex flex-col justify-center flex-1 gap-4">
+                        <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-primary/80">
+                            <span class="bg-primary/10 px-3 py-1 rounded-full border border-primary/10">Tech</span>
+                            <span class="text-gray-400">Oct 22, 2024</span>
+                        </div>
+                        <h3
+                            class="text-2xl md:text-3xl font-display font-bold text-text-light dark:text-white leading-tight group-hover:text-primary transition-colors duration-300">
+                            Zero-Latency Rendering in 2025
+                        </h3>
+                        <p class="text-gray-500 dark:text-gray-400 font-body leading-relaxed line-clamp-3">
+                            As browser engines evolve, the gap between native and web performance is vanishing. We
+                            explore
+                            the new WebGPU pipelines that are enabling cinema-quality visuals in your browser tab.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-3">
+                                <div class="size-9 rounded-full bg-background-soft shadow-neu-flat-sm p-0.5">
+                                    <img alt="Portrait of Marcus Chen" class="w-full h-full object-cover rounded-full"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZljca_olL7FIofrONU23i-rS27Ktgz2LKiRqfI2fvRw8KPFkded0bmxfAg8r31094HBWf9SGOGJ7mhmN1ipo4U60AivLXnHklFuN41Gj90obFOIMoOCTAFNj41_RtEckI4YI9r6_2BYjnB3NFN3YOoZHNJ0ip8vCpFeXulap8ClIG_jmQVf_OrhquSyEB-HcXPVZ6uUVBwKhIYA4p2yERRzjxhF59jFTaXZ43s14zuFkoVyNTTaZpHofBCPVHtgn66v57WLK5Ugk" />
+                                </div>
+                                <span class="text-sm font-semibold text-gray-600 dark:text-gray-300">Marcus Chen</span>
+                            </div>
+                            <a class="inline-flex items-center justify-center size-11 rounded-full bg-background-soft shadow-neu-flat-sm text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300"
+                                href="blog-details.html">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="group relative flex flex-col md:flex-row gap-8 p-6 md:p-8 rounded-3xl bg-background-soft shadow-neu-flat hover:shadow-neu-float transition-all duration-500 ease-out">
+                    <div
+                        class="w-full md:w-5/12 shrink-0 h-64 md:h-72 relative overflow-hidden rounded-2xl shadow-inner">
+                        <img alt="A calm minimalist workspace"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI17x7yt9o__OMOmQ3WfXWX_YUc3F1RNRf2ondjYP05FuyufTPMP4OBUN_zoj_lJUW_F981bcXfJQnAy5vrkTP87gh1lCtnL0km91cs3aOsznGz8MUnrnD1H_OnutSmQcjsJqEyyVZ0tkzJmBEe6kjqP7ogoBhtCgyVOk3EuSJBVfitqQJS85Y6LsDTqRl5w8MJVIT-MBuwuBMKNoe7jOWHlX4P_dzvUiE64HbBjmm5UIwfaNFep0SDdrFCxq3BbgFj1ZmfiMRecs" />
+                    </div>
+                    <div class="flex flex-col justify-center flex-1 gap-4">
+                        <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-primary/80">
+                            <span
+                                class="bg-primary/10 px-3 py-1 rounded-full border border-primary/10">Productivity</span>
+                            <span class="text-gray-400">Oct 19, 2024</span>
+                        </div>
+                        <h3
+                            class="text-2xl md:text-3xl font-display font-bold text-text-light dark:text-white leading-tight group-hover:text-primary transition-colors duration-300">
+                            The Art of Digital Minimalism
+                        </h3>
+                        <p class="text-gray-500 dark:text-gray-400 font-body leading-relaxed line-clamp-3">
+                            In a world of constant notifications, curating your digital environment is no longer a
+                            luxury—it's a necessity for mental clarity.
+                        </p>
+                        <div class="pt-4 flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-3">
+                                <div class="size-9 rounded-full bg-background-soft shadow-neu-flat-sm p-0.5">
+                                    <img alt="Portrait of Elena Rostova" class="w-full h-full object-cover rounded-full"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjPVpuYYxiCxF7x3-BOmrVrsOCB_t4kQbhvOCfad7Ch561rP7hqMceJlsPhly_C-4hNgR3ZOMu00IlcDushp4bO3-FAXDICMp5BSbqatgRK4smwfob0MQ2QoTrinYPEagfd3D7Y3zkUBhU8u6oCvObmwMwQUZavjdzAMstcxplq2FsigvqnkywRt_Ys_1EKkqVU-GB8yjzsYfPNUCiE-vUD_SQ9rYYKDxr-TwuDLUu6dMA9IMm3lRzR3Z0Re65B5shVu99AjeXjQU" />
+                                </div>
+                                <span class="text-sm font-semibold text-gray-600 dark:text-gray-300">Elena
+                                    Rostova</span>
+                            </div>
+                            <a class="inline-flex items-center justify-center size-11 rounded-full bg-background-soft shadow-neu-flat-sm text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300"
+                                href="blog-details.html">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <div class="flex justify-center py-12">
+                <button
+                    class="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-gray-600 dark:text-gray-300 transition-all duration-200 bg-background-soft shadow-neu-pressed hover:shadow-neu-flat-sm active:shadow-neu-pressed-sm focus:outline-none rounded-2xl">
+                    <span class="relative flex items-center gap-3">
+                        Load More Stories
+                        <span
+                            class="material-symbols-outlined group-hover:translate-y-1 transition-transform">expand_more</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-background-light dark:bg-background-dark py-12 px-4 border-t border-gray-200 dark:border-gray-800">
+        <div
+            class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-gray-500 dark:text-gray-400 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">architecture</span>
+                <span class="font-bold text-gray-700 dark:text-gray-200">SoftBlog</span>
+            </div>
+            <div class="flex gap-8">
+                <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms</a>
+                <a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Tw</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ig</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ln</span>
+                </button>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-400">
+            © 2024 SoftBlog. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

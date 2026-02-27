@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Soft UI Blog Homepage</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eca69c",
+                        "primary-dark": "#d98e84",
+                        "background-light": "#f9f5f1",
+                        "background-dark": "#2b3640",
+                        "text-light": "#201413",
+                        "text-dark": "#ffffff",
+                        "soft-gray": "#c0c5ca",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft-light': '9px 9px 16px #dcd9d5, -9px -9px 16px #ffffff',
+                        'soft-light-pressed': 'inset 6px 6px 10px #dcd9d5, inset -6px -6px 10px #ffffff',
+                        'soft-dark': '9px 9px 16px #242d36, -9px -9px 16px #323f4a',
+                        'soft-dark-pressed': 'inset 6px 6px 10px #242d36, inset -6px -6px 10px #323f4a',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Utilities for smooth transitions */
+        .neumorphic-card {
+            transition: all 0.3s ease;
+        }
+
+        .neumorphic-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-text-light dark:text-text-dark antialiased selection:bg-primary selection:text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 py-6 w-full flex justify-center pointer-events-none">
+        <div
+            class="pointer-events-auto bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark rounded-full px-6 py-3 flex items-center justify-between gap-8 max-w-5xl w-full border border-white/20 dark:border-white/5 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">architecture</span>
+                </div>
+                <h1 class="font-bold text-xl tracking-tight">SoftBlog</h1>
+            </div>
+            <!-- Desktop Links -->
+            <div
+                class="hidden md:flex items-center gap-1 bg-background-light dark:bg-background-dark shadow-soft-light-pressed dark:shadow-soft-dark-pressed rounded-full px-2 py-1">
+                <a class="px-5 py-2 rounded-full text-sm font-medium hover:text-primary transition-colors bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark text-primary"
+                    href="index.html">Home</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="stories.html">Blog</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="about.html">About</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <button
+                    class="hidden sm:flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-primary transition-colors shadow-soft-light dark:shadow-soft-dark active:shadow-soft-light-pressed dark:active:shadow-soft-dark-pressed">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </button>
+                <button
+                    class="bg-primary hover:bg-primary-dark text-[#201413] px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/30 active:scale-95 transition-all">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Layout -->
+    <main class="flex-grow pt-32 px-4 md:px-8 pb-12 flex flex-col items-center w-full">
+        <div class="max-w-[1100px] w-full flex flex-col gap-16">
+            <!-- Hero Section -->
+            <section class="w-full">
+                <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
+                    <!-- Hero Text Content -->
+                    <div class="flex-1 flex flex-col gap-6 items-start text-left order-2 lg:order-1">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark border border-white/40 dark:border-white/5">
+                            <span class="size-2 rounded-full bg-primary"></span>
+                            <span
+                                class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Editor's
+                                Pick</span>
+                        </div>
+                        <h2
+                            class="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight text-gray-800 dark:text-white">
+                            The Future of <br />
+                            <span class="text-primary">Minimalist</span> Living
+                        </h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 font-body leading-relaxed max-w-lg">
+                            Discover how clean lines, functional spaces, and soft textures are reshaping modern living
+                            environments for a calmer state of mind.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <a href="blog-details.html"
+                                class="group relative flex items-center justify-center gap-3 px-8 py-4 bg-background-light dark:bg-background-dark text-text-light dark:text-white rounded-xl shadow-soft-light dark:shadow-soft-dark active:shadow-soft-light-pressed dark:active:shadow-soft-dark-pressed transition-all">
+                                <span class="font-bold">Read Article</span>
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </a>
+                            <button
+                                class="flex items-center justify-center size-14 rounded-xl text-gray-500 bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark hover:text-primary active:shadow-soft-light-pressed dark:active:shadow-soft-dark-pressed transition-all">
+                                <span class="material-symbols-outlined">bookmark</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Hero Visual -->
+                    <div class="flex-1 w-full order-1 lg:order-2">
+                        <div
+                            class="relative w-full aspect-[4/3] rounded-2xl bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark p-3">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent rounded-2xl z-0 pointer-events-none">
+                            </div>
+                            <div class="w-full h-full rounded-xl overflow-hidden relative z-10">
+                                <img alt="Modern minimalist living room with beige sofa and soft light"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBTKwPeIbujgP4uJnLVkgez-NPjdbhRyslo25Tt0RALJ6eo6JuU-UojwDddmjivkGzqJyUN8BxMQO5hL9fOEC_lWBL4E-vTrha0MhESBtGClhnJpR-_pIiGAWsA2XLqZlGNFSjkI7fhxHU5xj1HEMC4EQ4L7a7UnrWq9JGPcG1OmGw55pGTbKJX6KjZHMoHKig8rd4AX3k6ggBZZEQ7jmyfdiZ2L8r2AxeYQQZVOU5LXs5eq0Hft81yS3ePrVd8NnqYiU99DQcrzQ" />
+                            </div>
+                            <!-- Floating Badge -->
+                            <div
+                                class="absolute -bottom-6 -left-6 z-20 bg-background-light dark:bg-background-dark p-4 rounded-2xl shadow-soft-light dark:shadow-soft-dark hidden md:block">
+                                <div class="flex items-center gap-3">
+                                    <div class="bg-primary/20 p-2 rounded-lg text-primary">
+                                        <span class="material-symbols-outlined">schedule</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 font-semibold uppercase">Read Time</p>
+                                        <p class="text-sm font-bold">8 Minutes</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Stats/Divider -->
+            <div class="w-full grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                <div
+                    class="bg-background-light dark:bg-background-dark p-6 rounded-2xl shadow-soft-light-pressed dark:shadow-soft-dark-pressed flex flex-col items-center justify-center text-center gap-1">
+                    <span class="text-2xl font-black text-primary">120+</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Articles</span>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-6 rounded-2xl shadow-soft-light-pressed dark:shadow-soft-dark-pressed flex flex-col items-center justify-center text-center gap-1">
+                    <span class="text-2xl font-black text-primary">45k</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Readers</span>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-6 rounded-2xl shadow-soft-light-pressed dark:shadow-soft-dark-pressed flex flex-col items-center justify-center text-center gap-1">
+                    <span class="text-2xl font-black text-primary">12</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Topics</span>
+                </div>
+                <div
+                    class="bg-background-light dark:bg-background-dark p-6 rounded-2xl shadow-soft-light-pressed dark:shadow-soft-dark-pressed flex flex-col items-center justify-center text-center gap-1">
+                    <span class="text-2xl font-black text-primary">Daily</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Updates</span>
+                </div>
+            </div>
+            <!-- Content Grid Section -->
+            <section class="flex flex-col gap-8">
+                <div class="flex items-end justify-between px-2">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-1">Latest Stories</h3>
+                        <p class="text-gray-500 dark:text-gray-400 font-body text-sm">Curated insights for the modern
+                            mind.</p>
+                    </div>
+                    <!-- Filter Tabs -->
+                    <div
+                        class="hidden sm:flex bg-background-light dark:bg-background-dark p-1 rounded-xl shadow-soft-light-pressed dark:shadow-soft-dark-pressed">
+                        <button
+                            class="px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark text-xs font-bold text-primary">All</button>
+                        <button
+                            class="px-4 py-2 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">Design</button>
+                        <button
+                            class="px-4 py-2 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">Culture</button>
+                        <button
+                            class="px-4 py-2 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">Tech</button>
+                    </div>
+                </div>
+                <!-- Articles Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <article
+                        class="neumorphic-card bg-background-light dark:bg-background-dark rounded-2xl shadow-soft-light dark:shadow-soft-dark p-4 flex flex-col h-full border border-white/50 dark:border-white/5">
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                            <img class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                                data-alt="Abstract colorful minimalist shapes"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfZ2EhSompGSltytJhJc3MK6RPDT-5DC1OPXpePRBbIa6cKO_R85wMeIT-FftS6CHYOm7J-8VSA04peOCBDN2_iLL5USYHjROJSjZw4IxK1dmKUmPNixIxLPgUnscGuhEJNgSIaahLtnV7X6KMwqFK4GFq0da8TCGK8qpVuymxRwpcIJBmQ_3ebEfegH767YTrwNcjNM_ehRFIVUiBRHLYRx8JjtMMOj-hmDKKv5tmg7GVDeSEDRh7NS2W3CoXztKIhgs3LdUrfJw" />
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider text-primary">
+                                Design</div>
+                        </div>
+                        <div class="flex flex-col flex-grow px-2 pb-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold mb-3">
+                                <span>Oct 24, 2023</span>
+                                <span class="size-1 rounded-full bg-gray-300"></span>
+                                <span>5 min read</span>
+                            </div>
+                            <h4
+                                class="text-xl font-bold mb-3 leading-tight hover:text-primary transition-colors cursor-pointer">
+                                Understanding Color Theory in Digital Interfaces</h4>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-body leading-relaxed mb-6 line-clamp-2">
+                                How palette choices influence user behavior and emotional response in modern web
+                                applications.
+                            </p>
+                            <div
+                                class="mt-auto flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700/50">
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-gray-300 overflow-hidden">
+                                        <img class="w-full h-full object-cover" data-alt="Portrait of woman"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJeaOrhdMl8TLxaoVtRq_CGQkLAZ_ClrK3SufUUDOJVhQO_M0cO-CAssoOmu4G1IjUe5elZYIMOWR_N8wgZUTNcJqfuvYDLcI2L5dPeG6Ss0ZlR2L-yRIT4OhKyMFCDRIXmZmc0u1wWPZ1zG8FKmadAq6i4llRW04WcMczUrVtljvCrhB6z53W2kC91cj4A4eKyCQkztfERWlYGhdc1pqeg5YPsFMZQFDgB_wxSDEWFvsfgKTS-W5qmAXSRd8qCe1KHO34L9sj6zw" />
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500">Sarah J.</span>
+                                </div>
+                                <a href="blog-details.html"
+                                    class="size-8 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 2 -->
+                    <article
+                        class="neumorphic-card bg-background-light dark:bg-background-dark rounded-2xl shadow-soft-light dark:shadow-soft-dark p-4 flex flex-col h-full border border-white/50 dark:border-white/5">
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                            <img class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                                data-alt="Person holding a coffee cup looking at a laptop"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkqbKLPEDs6go50T4tIg2-N-FXjCJ8mtG1mbXHVghTwcnkQ8WEOX1EPKni0LfpF3GSfVLRXtz-U9D5d8yKnHp21hfIqfAdxZJnqJLWDLtbWB2tQIKbY_oPZdaBA10HuYM7lC_Px22AAeHesLXWGUt9ipsm1T0pzLcs1169cHqKHGB6J5Iv7_nQyXS-RqLj5VMjmwFKc0psEjDM8kZUawNgXQLOQUmkztUmeYLh9KhgUG7v5LmmuHNOtPbyZDHn8XOhsw5K4lKCnbs" />
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                                Wellness</div>
+                        </div>
+                        <div class="flex flex-col flex-grow px-2 pb-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold mb-3">
+                                <span>Oct 22, 2023</span>
+                                <span class="size-1 rounded-full bg-gray-300"></span>
+                                <span>8 min read</span>
+                            </div>
+                            <h4
+                                class="text-xl font-bold mb-3 leading-tight hover:text-primary transition-colors cursor-pointer">
+                                Digital Detox: Reclaiming Your Focus</h4>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-body leading-relaxed mb-6 line-clamp-2">
+                                Practical strategies to reduce screen time and improve mental clarity in a
+                                hyper-connected world.
+                            </p>
+                            <div
+                                class="mt-auto flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700/50">
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-gray-300 overflow-hidden">
+                                        <img class="w-full h-full object-cover" data-alt="Portrait of man"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdwKaP2R009cwmGtUqPbsPKMV83mgeKDPdVVr4DAjfG9gN0m2RcSQzdXfujV3H5MJmyyEMXz5SQ76uQ_-BVcFs8Us-MkNZm9J5nh6ac0sQa9sz727fbZ7ARylynVykkn4jKrnb_DqWKpeqTT_m8L_fA0wAz8-DaRjUg3dYCAbFupE3nPOE6yAkdSnQqepY4woaVd5ZqlGNyULaPYb0VB_v49jLyXPBbvrRxsfbAIdy3KrXtOf62zCc1-vcO5n7vccYOD42MrlHBD8" />
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500">Mark T.</span>
+                                </div>
+                                <a href="blog-details.html"
+                                    class="size-8 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 3 -->
+                    <article
+                        class="neumorphic-card bg-background-light dark:bg-background-dark rounded-2xl shadow-soft-light dark:shadow-soft-dark p-4 flex flex-col h-full border border-white/50 dark:border-white/5">
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                            <img class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                                data-alt="Modern office desk with plant and computer"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiPJAgR5TXO3gvCtvBPnf8iHo3r6Mz_he2FAxX007A71Z7XfckAbn4uLUMtpy7I3cMKuVlTeRms-BSQQ-60-K3mpD8R2YSIZsFN0UYmVfKasBQ5OTDDVs7n5hZ_dX6w8OAMPQUrVeRH57a7JAxx8sWzQOO0zLrGthITith_VNF0hXoZUWdd6Uk4dN2_jXi5N46yKV9XhwH6dHQSF_dkgh0ZBTDJ8K8tzX_Rq8uLQ9qxerY3v9BMZKx7979EjwDbAgtmiWuZ-fULe4" />
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider text-emerald-500">
+                                Workspace</div>
+                        </div>
+                        <div class="flex flex-col flex-grow px-2 pb-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold mb-3">
+                                <span>Oct 20, 2023</span>
+                                <span class="size-1 rounded-full bg-gray-300"></span>
+                                <span>4 min read</span>
+                            </div>
+                            <h4
+                                class="text-xl font-bold mb-3 leading-tight hover:text-primary transition-colors cursor-pointer">
+                                Ergonomics for the Remote Worker</h4>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-body leading-relaxed mb-6 line-clamp-2">
+                                Setting up your home office to prevent strain and boost productivity over long periods.
+                            </p>
+                            <div
+                                class="mt-auto flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700/50">
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-gray-300 overflow-hidden">
+                                        <img class="w-full h-full object-cover" data-alt="Portrait of woman"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgsYKiyeeTeQXGPDjPIy_-qdB91H1twj_TG9iZMOK5feGAJoyVabdPLuX1guCijFs0w3k8UXLrgFLYWbIbupWThMxfSNn6BWZ55QI9xoNcX8uhF9cENBmsEc_J1C_ksG56RbTX4OgEdetvn4oHP87NnWAjPomHFiLIpYpdPHTyhWpRJ8csqFuOIrnzUukCwAbYtkrgCuoRuSAALxEUg-r9Jm5sZOJWIYC7GNf4a4K6MbJp1bdnN_cexDx5N0x17vJyI_lFrHKGu8o" />
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500">Elena R.</span>
+                                </div>
+                                <a href="blog-details.html"
+                                    class="size-8 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 4 -->
+                    <article
+                        class="neumorphic-card bg-background-light dark:bg-background-dark rounded-2xl shadow-soft-light dark:shadow-soft-dark p-4 flex flex-col h-full border border-white/50 dark:border-white/5">
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                            <img class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                                data-alt="Futuristic glowing technology background"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyWy_2c9-PsopcT7r0UDhKeS6HR-wGEZwwIKAbno0WhNpc1RwH6rub6O4m2T8GADiWh3KKcaPnmEqqKqh9otl7y9v1nIKI52SSKXO6Hdm0VvvHwf8jwi7AYQghftL-wRc7IFJiP2NzvI6YiZuHojAGmN2X2KPDgiVVZHeBzDpNMmVKFlgnTlXFHTLjqZHhWemdp1yKggzQInEpPd1ekKmg9fQ-OJRP3iBrRiIqqykh5eCqP4chKgE-S_a4jMDmj_145MZ57MnacRo" />
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider text-blue-400">
+                                Tech</div>
+                        </div>
+                        <div class="flex flex-col flex-grow px-2 pb-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold mb-3">
+                                <span>Oct 18, 2023</span>
+                                <span class="size-1 rounded-full bg-gray-300"></span>
+                                <span>6 min read</span>
+                            </div>
+                            <h4
+                                class="text-xl font-bold mb-3 leading-tight hover:text-primary transition-colors cursor-pointer">
+                                AI in Creative Workflows</h4>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-body leading-relaxed mb-6 line-clamp-2">
+                                Examining the role of artificial intelligence as a collaborator rather than a
+                                replacement.
+                            </p>
+                            <div
+                                class="mt-auto flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700/50">
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-gray-300 overflow-hidden">
+                                        <img class="w-full h-full object-cover" data-alt="Portrait of man"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbWLBaWnuK2AZQ932GHrrKHZng4cf9eW-M3xM0wvErO-GVqdC6T6UdH0OQVcB4CHG2WQCipuLCr-387pY64_VYlUdVx3FDvVZAiHzXlxEpIbmMfDtnn7jXs07CPNn8Wew-NbUP-tyOptLA9EVNplBT2A1FO5ObhpRhLBiRUExewXvCRo7gT_JQ79IHx-fmzDRR6BG4vQp2EpJQnjj-yYJuhmwu6A5lB8EiNrIKtvD5EPWhOdAc92elNVT4OfncGkGi6Imr3dO_6CI" />
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500">David K.</span>
+                                </div>
+                                <a href="blog-details.html"
+                                    class="size-8 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 5 -->
+                    <article
+                        class="neumorphic-card bg-background-light dark:bg-background-dark rounded-2xl shadow-soft-light dark:shadow-soft-dark p-4 flex flex-col h-full border border-white/50 dark:border-white/5">
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                            <img class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                                data-alt="Person doing yoga outdoors"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHTdqGWY8VAdHaEd5XpWViLINw-aD5brWEmjFXXdEP3_qkLAM4vc-Y3bZJ9ifwq2SlMY0BoSPdgSkHMGBM8PtqtLLbdcRx3RJFsgjZgJHNGgXe97YuSr8G40w0O8FUwcbeN4A0BbF4hcS-z008D6tk08tjuG0b3GFN8Q-aFeIjwuqfUbht0ODOE5WdJvyuxI4ieOLxdbIYRu1SxgeY6dq8k8hPrORz4izoOyh9BNWIrewrZYkDwDq4JUYuu2jdeicCnL0OhlCqQJI" />
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                                Wellness</div>
+                        </div>
+                        <div class="flex flex-col flex-grow px-2 pb-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold mb-3">
+                                <span>Oct 15, 2023</span>
+                                <span class="size-1 rounded-full bg-gray-300"></span>
+                                <span>7 min read</span>
+                            </div>
+                            <h4
+                                class="text-xl font-bold mb-3 leading-tight hover:text-primary transition-colors cursor-pointer">
+                                The Science of Morning Routines</h4>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-body leading-relaxed mb-6 line-clamp-2">
+                                Why starting your day with intention sets the tone for success and reduced anxiety.
+                            </p>
+                            <div
+                                class="mt-auto flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700/50">
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-gray-300 overflow-hidden">
+                                        <img class="w-full h-full object-cover" data-alt="Portrait of woman"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbxho1P0amCGqARAZZldXldewKBp-DauBWA9svFtJrWJdZaNom-5fbzqwrAHMCvMs8qmlc6cczdCi1WGEZrQSONYSjUnZ2iOhuZ5msMjt0-u2i2b0fNWtX7Os0fKVTBI94svF1c_P-WPChlJFfV0vhBiXqAAzqHsq2AUZuMpyAwlYp-b-cVV_19zw6J0ypEjRcv4L1sqdEcG7qstQRtqzH9G4YLcm86zlWk0IJ53yePVdazJw8nzyFPrzKawGPIm5-_zfRzY_EK04" />
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500">Lisa M.</span>
+                                </div>
+                                <a href="blog-details.html"
+                                    class="size-8 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 6 -->
+                    <article
+                        class="neumorphic-card bg-background-light dark:bg-background-dark rounded-2xl shadow-soft-light dark:shadow-soft-dark p-4 flex flex-col h-full border border-white/50 dark:border-white/5">
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                            <img class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                                data-alt="Modern furniture and interior design"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQyRpYZxPrnADYx6zOkFYWR5cK-9n2KE4GS0xmxfwMYVzDZP2OoFjnoa8fvkYmimmsg9xsuTUFYK5YdTnDH7x8iiTsDkwC2vrUXU05vyejI8f8Wgjx9Gl1vI-Kgg9xcwTbfGA6D-gj5uRweSfy61RffFmI1sXQrJwYEAjGjcg_wO2tzONrRsWIju5ojo6_ceZsrXF8HLCRwdWaQToYk47fCs535dpZiYxAxqhfEFz_tN4vsDssFfPRxZ_0fJVuVSAhg9MPgwVsdC8" />
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider text-primary">
+                                Design</div>
+                        </div>
+                        <div class="flex flex-col flex-grow px-2 pb-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-400 font-semibold mb-3">
+                                <span>Oct 12, 2023</span>
+                                <span class="size-1 rounded-full bg-gray-300"></span>
+                                <span>5 min read</span>
+                            </div>
+                            <h4
+                                class="text-xl font-bold mb-3 leading-tight hover:text-primary transition-colors cursor-pointer">
+                                Sustainable Materials 101</h4>
+                            <p
+                                class="text-gray-500 dark:text-gray-400 text-sm font-body leading-relaxed mb-6 line-clamp-2">
+                                A guide to choosing eco-friendly materials for your next renovation project.
+                            </p>
+                            <div
+                                class="mt-auto flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700/50">
+                                <div class="flex items-center gap-2">
+                                    <div class="size-6 rounded-full bg-gray-300 overflow-hidden">
+                                        <img class="w-full h-full object-cover" data-alt="Portrait of man"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Y3FehyPM2qlzi6q6v5Jmo4TJzXzTtUZqobV9XBlP5UCxIsweyadVqKyChsOgvMyQPmGnRrYqDGej07AWHqOqlj-aCsIhIruajbsG0dlxprIo6qL6KrMs7UpTTb3ofxE5de52Px1XvuSnnkTyIBb-PryjOULiGt3_-u7CQaktdNxsfCIyczTyZ65sKu8gTvktewAayHfp-kMKJ_xGoT5cg-zoi76RD1kl36XKhtijIZE6bT3OBvCiEBSQ1ooQa-un6-fGWqsuLjc" />
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-500">James P.</span>
+                                </div>
+                                <a href="blog-details.html"
+                                    class="size-8 rounded-full bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center text-primary hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <!-- Newsletter Section -->
+            <section class="py-12">
+                <div
+                    class="w-full bg-background-light dark:bg-background-dark rounded-3xl shadow-soft-light dark:shadow-soft-dark p-8 md:p-12 text-center border border-white/40 dark:border-white/5 relative overflow-hidden">
+                    <!-- Decorative Circle -->
+                    <div
+                        class="absolute -top-20 -right-20 size-64 bg-primary/10 rounded-full blur-3xl pointer-events-none">
+                    </div>
+                    <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6">
+                        <span class="material-symbols-outlined text-4xl text-primary">mail</span>
+                        <h3 class="text-3xl font-black">Stay in the Loop</h3>
+                        <p class="text-gray-500 dark:text-gray-400 font-body">
+                            Join 45,000+ readers receiving our weekly digest on minimalism, design, and mindful living.
+                        </p>
+                        <form class="w-full max-w-md flex flex-col sm:flex-row gap-4 mt-4">
+                            <div class="flex-grow relative">
+                                <input
+                                    class="w-full pl-5 pr-4 py-4 rounded-xl bg-background-light dark:bg-background-dark shadow-soft-light-pressed dark:shadow-soft-dark-pressed border-none focus:ring-2 focus:ring-primary/50 text-gray-700 dark:text-gray-200 placeholder-gray-400 outline-none transition-all"
+                                    placeholder="your@email.com" type="email" />
+                            </div>
+                            <button
+                                class="px-8 py-4 bg-primary hover:bg-primary-dark text-[#201413] font-bold rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-all"
+                                type="button">
+                                Subscribe
+                            </button>
+                        </form>
+                        <p class="text-xs text-gray-400 mt-2">No spam, unsubscribe anytime.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-background-light dark:bg-background-dark py-12 px-4 border-t border-gray-200 dark:border-gray-800">
+        <div
+            class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-gray-500 dark:text-gray-400 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">architecture</span>
+                <span class="font-bold text-gray-700 dark:text-gray-200">SoftBlog</span>
+            </div>
+            <div class="flex gap-8">
+                <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms</a>
+                <a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Tw</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ig</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ln</span>
+                </button>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-400">
+            © 2024 SoftBlog. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

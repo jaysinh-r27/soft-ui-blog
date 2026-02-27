@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>About Us | SoftBlog</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols/Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eca69c",
+                        "primary-dark": "#d98e84",
+                        "background-light": "#f9f5f1",
+                        "background-dark": "#2b3640",
+                        "text-light": "#201413",
+                        "text-dark": "#ffffff",
+                        "soft-gray": "#c0c5ca",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft-light': '9px 9px 16px #dcd9d5, -9px -9px 16px #ffffff',
+                        'soft-light-pressed': 'inset 6px 6px 10px #dcd9d5, inset -6px -6px 10px #ffffff',
+                        'soft-dark': '9px 9px 16px #242d36, -9px -9px 16px #323f4a',
+                        'soft-dark-pressed': 'inset 6px 6px 10px #242d36, inset -6px -6px 10px #323f4a',
+                        'soft-pill': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05)', // Kept from About
+                        // Maps About shadows to soft-light (approx)
+                        'soft-btn': '4px 4px 8px rgba(236, 166, 156, 0.2), -4px -4px 8px rgba(255, 255, 255, 0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Custom Utilities */
+        .neumorphic-card {
+            @apply bg-background-light shadow-soft-light transition-all duration-300;
+        }
+        .neumorphic-card:hover {
+            transform: translateY(-2px);
+        }
+        .neumorphic-flat {
+            @apply bg-background-light shadow-soft-light;
+        }
+        .neumorphic-inset {
+            @apply bg-background-light shadow-soft-light-pressed;
+        }
+        .soft-glow {
+            filter: drop-shadow(0 0 15px rgba(236, 166, 156, 0.4));
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-text-light dark:text-text-dark antialiased selection:bg-primary selection:text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 py-6 w-full flex justify-center pointer-events-none">
+        <div
+            class="pointer-events-auto bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark rounded-full px-6 py-3 flex items-center justify-between gap-8 max-w-5xl w-full border border-white/20 dark:border-white/5 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">architecture</span>
+                </div>
+                <h1 class="font-bold text-xl tracking-tight">SoftBlog</h1>
+            </div>
+            <!-- Desktop Links -->
+            <div
+                class="hidden md:flex items-center gap-1 bg-background-light dark:bg-background-dark shadow-soft-light-pressed dark:shadow-soft-dark-pressed rounded-full px-2 py-1">
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="index.html">Home</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="stories.html">Blog</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium hover:text-primary transition-colors bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark text-primary"
+                    href="about.html">About</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <button
+                    class="hidden sm:flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-primary transition-colors shadow-soft-light dark:shadow-soft-dark active:shadow-soft-light-pressed dark:active:shadow-soft-dark-pressed">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </button>
+                <button
+                    class="bg-primary hover:bg-primary-dark text-[#201413] px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/30 active:scale-95 transition-all">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Layout -->
+    <main class="flex-grow pt-32 px-4 md:px-8 pb-12 flex flex-col items-center w-full">
+        <!-- About Content -->
+        <section class="max-w-6xl mx-auto mb-24 w-full">
+            <div class="neumorphic-card rounded-xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1 space-y-6">
+                    <div
+                        class="inline-block px-4 py-1 neumorphic-inset rounded-full text-primary text-xs font-bold uppercase tracking-widest">
+                        The Mission
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                        Minimalism in reading, <br />
+                        <span class="text-primary">depth in thinking.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        SoftBlog was founded on the principle that the digital world is too loud. We believe in
+                        high-fidelity thoughts delivered through a low-friction interface. Our journey started in 2023
+                        with a simple goal: to create a premium reading space where the design recedes into the
+                        background, leaving only the essence of the word.
+                    </p>
+                    <div class="pt-4">
+                        <div class="flex -space-x-4">
+                            <img class="w-12 h-12 rounded-full border-4 border-[#f9f5f1]"
+                                data-alt="Female profile portrait of a founder"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDixhccDhGROwP_khngnccZwvLgrheBnUyxIFVts655z8tLIg6GOR-osjGMtg7QJefjPbXjE4iXfiSSI7sBGaJPltpjRDft9JB6Nbk_S3rI67cc_L2mFwG-q35rJSOzrogu9ogx8cmnok49zBZzBaveJSZJtOKV6UmXXm6TNH2k67bd1Ladklvp-qGFoWBEcJJ8fsT_mlX3MipwPzdwFSuvnHIbtuehjXaq4KXPFPU8bk-xdDWkE23vu2yKOB1dKajVOzoD4FdOLg" />
+                            <img class="w-12 h-12 rounded-full border-4 border-[#f9f5f1]"
+                                data-alt="Male profile portrait of a founder"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwRKy4IR3-XFSjgnX8yCtDIo1jQOS84ZtZVrlsrYsA3bC5Qgf7jyztNpK9BEfnwuXNiA6NBR2HlLlUGi_hNR3wxiiymDHaUogvOSxvc3ajgo023qSL-GnZpxzWMcClVN2SrQNaB7tvcowJ2zGwJoBEOQVICaedAfpeECRpBJDNV_VBVWs2vVfUvYdoVzoBXZRvcdllnJl-U4uXeO6mx5bVtIPVGKWGvShXcomyQNKPbvVQx6S-Bsw9cnepbAZC7HWY6GXZpUWYo-8" />
+                            <div
+                                class="w-12 h-12 rounded-full border-4 border-[#f9f5f1] bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">
+                                +12
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm text-gray-500 font-medium">Trusted by 12,000+ daily readers</p>
+                    </div>
+                </div>
+                <div class="flex-1 w-full max-w-md">
+                    <div
+                        class="neumorphic-inset rounded-xl p-4 aspect-square flex items-center justify-center relative">
+                        <img alt="Minimal Illustration" class="w-full h-full object-cover rounded-lg opacity-80"
+                            data-alt="Minimal aesthetic geometric patterns with soft lighting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN1mDZs0wRQSp99WrR76W13b1H-OLk0CzShIz-dPXldksthvhDKHjStOT_9YxIdfjX87PNXDc86uP3rOJJVb57QrJnmGVDUnlP3V_h8J5Q9eIfmVi9_2lY3r7-I82RGosyS1d-15dkUa5l01bseI5vzGYTDTxDQKsdLF3lE8x5nKosNZ58C4hRXtoH5XA6xVbxvKG3R-xx4fqkq4TRDIQpAm8_uyMZUou8X5OzWJdehV_8--mIf6TKv7A-WY34FZzIqHr8AeGn0UI" />
+                        <div
+                            class="absolute -bottom-6 -right-6 w-32 h-32 neumorphic-flat rounded-full flex items-center justify-center soft-glow">
+                            <i class="material-icons text-primary text-4xl">auto_stories</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="max-w-6xl mx-auto mb-32 grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+            <div class="neumorphic-card p-8 rounded-xl text-center">
+                <div class="w-16 h-16 neumorphic-inset rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="material-icons text-primary">spa</i>
+                </div>
+                <h3 class="font-bold text-xl mb-3">Quiet Focus</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Ad-free and distraction-free environment tailored for
+                    deep reading sessions.</p>
+            </div>
+            <div class="neumorphic-card p-8 rounded-xl text-center">
+                <div class="w-16 h-16 neumorphic-inset rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="material-icons text-primary">brush</i>
+                </div>
+                <h3 class="font-bold text-xl mb-3">Soft Aesthetics</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Designed with Neumorphic principles to reduce eye
+                    strain and promote calm.</p>
+            </div>
+            <div class="neumorphic-card p-8 rounded-xl text-center">
+                <div class="w-16 h-16 neumorphic-inset rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="material-icons text-primary">psychology</i>
+                </div>
+                <h3 class="font-bold text-xl mb-3">Expert Curation</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Every article is hand-picked and edited for maximum
+                    intellectual value.</p>
+            </div>
+        </section>
+        <section class="max-w-6xl mx-auto mb-24 w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">The Minds Behind the Words</h2>
+                <div class="w-12 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="flex flex-col items-center">
+                    <div class="w-48 h-48 neumorphic-flat rounded-full p-2 mb-6 soft-glow overflow-hidden">
+                        <img alt="Sarah Chen" class="w-full h-full object-cover rounded-full"
+                            data-alt="Portrait of a female editor smiling"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvxWm-7Io86qcuoOb8h695Pezg1Wtiq0Msh2PriU8i4MFB32MPXGnFPF47t-Sk1qAaC-lbIDG92IYHRSvCE6HV46YXa4oourcp_QmTRDS0wa28sQXha-ZwHGnYak-xQ1x2Ju994gG6rLsH43tXjkwimXmvyxtZmzl5XrZdw3kG-R54ORd2Y71ewVi5OrBcpAGTty24QTol0tsr1gxjMefAb7zZ-Jq6bQ1Xm36yjuonVwGYgy9K7zt0zWy_etqhKjISkjvMm-jffS8" />
+                    </div>
+                    <h4 class="font-bold text-lg">Sarah Chen</h4>
+                    <p class="text-primary text-sm font-medium mb-4">Editor-in-Chief</p>
+                    <div class="flex gap-4">
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">alternate_email</span>
+                        </button>
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">link</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-48 h-48 neumorphic-flat rounded-full p-2 mb-6 soft-glow overflow-hidden">
+                        <img alt="Marcus Thorne" class="w-full h-full object-cover rounded-full"
+                            data-alt="Portrait of a male tech writer"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWhuoSXuxuDEj8JNsmksm8bIyLHr4GwGWEF2W9BAd040_90caH8eKV0WfGyXpVIQZ-gg_upAVwSDrf2Au853HmXtf5-tKf9kFVGmwZlnmJ76n3qV1alqBEJ1GtUu83GyidIz9PWzkmfoUtTGbnXHk6AauGyejeutmYlgZYDRmnFh0T_kOwGVURbwDSn5p2_mVNdnBykFO0QRF1Qksr5Q1q22w_NaNHRFFgKEdBfsliyLoQ3R4PSzLMJePvelSIN7bP0OJFeAhp4jw" />
+                    </div>
+                    <h4 class="font-bold text-lg">Marcus Thorne</h4>
+                    <p class="text-primary text-sm font-medium mb-4">Creative Director</p>
+                    <div class="flex gap-4">
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">alternate_email</span>
+                        </button>
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">link</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-48 h-48 neumorphic-flat rounded-full p-2 mb-6 soft-glow overflow-hidden">
+                        <img alt="Elena Rodriguez" class="w-full h-full object-cover rounded-full"
+                            data-alt="Portrait of a female strategy lead"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYJMUT_1NYRVw1bPwmvuJGYXkebGMXJoKeGrUY-SrOFXw9v1lVr6i_9PN9PV05ePF1gfbwzchluMJABFQfcxUJrLwn7iIOvsCu0okVzgVpOPWqCuptpyYxI4gYL75egsQhymehE5-PjfbKNPIyG0l7cOONMfiHgmTfPGvf9t1tTlxjiBqPCMcvLqfH058wqJkLHhs-p2U7mIzZFggIBxUjmwcCTmqO1tDw5Fp8YqFRyqBQElwds5dorpXU4G4hnM4x9EF3QRj6zWU" />
+                    </div>
+                    <h4 class="font-bold text-lg">Elena Rodriguez</h4>
+                    <p class="text-primary text-sm font-medium mb-4">Content Strategy</p>
+                    <div class="flex gap-4">
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">alternate_email</span>
+                        </button>
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">link</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-48 h-48 neumorphic-flat rounded-full p-2 mb-6 soft-glow overflow-hidden">
+                        <img alt="Jordan Smith" class="w-full h-full object-cover rounded-full"
+                            data-alt="Portrait of a male lead developer"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7lqbeOuAvoPeKyPYqy1OcogaikBZ1yiVR13tv_P1XPr4A5yjgOBFx0Huklk-hdP3Jd_0SCt-dmRuGExU71UjAKNsmhX91_u78PR52OiINdEgyvB0rIeGzqpEb5ak2AUQt_QUsP6flyff0b5sku0ohd43ni9cmL5PPvVg50716kRfusMdtb_nJY6IGyctZsToqZLUdO2jtXUARqS-vLwKXNp1XQFWOQAZihdlbnZrBJHcVvd8EncnCQCATRXxg5iwUKIZevA89Btw" />
+                    </div>
+                    <h4 class="font-bold text-lg">Jordan Smith</h4>
+                    <p class="text-primary text-sm font-medium mb-4">Lead Developer</p>
+                    <div class="flex gap-4">
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">alternate_email</span>
+                        </button>
+                        <button
+                            class="w-10 h-10 neumorphic-inset rounded-full flex items-center justify-center text-gray-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-lg">link</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="max-w-4xl mx-auto w-full">
+            <div class="neumorphic-inset rounded-xl p-8 md:p-12 text-center">
+                <h2 class="text-2xl font-bold mb-4">Stay in the Loop</h2>
+                <p class="text-gray-600 mb-8 max-w-lg mx-auto">Subscribe to our weekly newsletter for curated insights
+                    on design, tech, and minimalism.</p>
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input
+                        class="flex-1 bg-white border-none rounded-full px-6 py-3 shadow-soft-in focus:ring-2 focus:ring-primary/20 text-sm"
+                        placeholder="Enter your email" type="email" />
+                    <button
+                        class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-soft-btn hover:brightness-110 transition-all">Join
+                        Us</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-background-light dark:bg-background-dark py-12 px-4 border-t border-gray-200 dark:border-gray-800">
+        <div
+            class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-gray-500 dark:text-gray-400 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">architecture</span>
+                <span class="font-bold text-gray-700 dark:text-gray-200">SoftBlog</span>
+            </div>
+            <div class="flex gap-8">
+                <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms</a>
+                <a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Tw</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ig</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ln</span>
+                </button>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-400">
+            © 2024 SoftBlog. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

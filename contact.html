@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Contact &amp; Support - Soft Blog</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eca69c",
+                        "primary-dark": "#d98e84",
+                        "background-light": "#f9f5f1",
+                        "background-dark": "#2b3640",
+                        "text-light": "#201413",
+                        "text-dark": "#ffffff",
+                        "soft-gray": "#c0c5ca",
+                        "text-muted": "#7c848d", // Kept from Contact
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft-light': '9px 9px 16px #dcd9d5, -9px -9px 16px #ffffff',
+                        'soft-light-pressed': 'inset 6px 6px 10px #dcd9d5, inset -6px -6px 10px #ffffff',
+                        'soft-dark': '9px 9px 16px #242d36, -9px -9px 16px #323f4a',
+                        'soft-dark-pressed': 'inset 6px 6px 10px #242d36, inset -6px -6px 10px #323f4a',
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Custom Utilities matching Index theme */
+        .neu-card {
+            @apply bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark rounded-2xl;
+        }
+        .neu-input {
+            @apply bg-background-light dark:bg-background-dark shadow-soft-light-pressed dark:shadow-soft-dark-pressed border-none transition-all duration-300;
+        }
+        .neu-input:focus {
+            @apply ring-2 ring-primary/50 outline-none;
+        }
+        .neu-btn-primary {
+            @apply bg-primary text-[#201413] shadow-lg shadow-primary/30 transition-all duration-200 hover:bg-primary-dark active:scale-95;
+        }
+        .neu-icon-btn {
+            @apply bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark flex items-center justify-center transition-all duration-200 hover:text-primary active:scale-95; 
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-text-light dark:text-text-dark antialiased selection:bg-primary selection:text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 py-6 w-full flex justify-center pointer-events-none">
+        <div
+            class="pointer-events-auto bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark rounded-full px-6 py-3 flex items-center justify-between gap-8 max-w-5xl w-full border border-white/20 dark:border-white/5 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">architecture</span>
+                </div>
+                <h1 class="font-bold text-xl tracking-tight">SoftBlog</h1>
+            </div>
+            <!-- Desktop Links -->
+            <div
+                class="hidden md:flex items-center gap-1 bg-background-light dark:bg-background-dark shadow-soft-light-pressed dark:shadow-soft-dark-pressed rounded-full px-2 py-1">
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="index.html">Home</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="stories.html">Blog</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors hover:bg-white/50 dark:hover:bg-black/20"
+                    href="about.html">About</a>
+                <a class="px-5 py-2 rounded-full text-sm font-medium hover:text-primary transition-colors bg-background-light dark:bg-background-dark shadow-soft-light dark:shadow-soft-dark text-primary"
+                    href="contact.html">Contact</a>
+            </div>
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <button
+                    class="hidden sm:flex size-10 items-center justify-center rounded-full text-gray-500 hover:text-primary transition-colors shadow-soft-light dark:shadow-soft-dark active:shadow-soft-light-pressed dark:active:shadow-soft-dark-pressed">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </button>
+                <button
+                    class="bg-primary hover:bg-primary-dark text-[#201413] px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/30 active:scale-95 transition-all">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Layout -->
+    <main class="flex-grow pt-32 px-4 md:px-8 pb-12 flex flex-col items-center w-full">
+        <!-- Contact Content -->
+        <div class="w-full max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+                <div class="lg:col-span-7 flex flex-col gap-10">
+                    <div class="space-y-4">
+                        <span
+                            class="inline-block text-primary font-bold tracking-widest text-xs uppercase opacity-80 pl-1">Support
+                            Center</span>
+                        <h1
+                            class="text-5xl md:text-6xl font-display font-extrabold text-text-light dark:text-white leading-[1.1] tracking-tight">
+                            Get in touch <br />
+                            <span class="text-gray-400">with us.</span>
+                        </h1>
+                        <p class="text-lg text-text-muted max-w-lg leading-relaxed">
+                            Have a question, a project proposal, or just want to say hi? Fill out the form and we'll get
+                            back to you within 24 hours.
+                        </p>
+                    </div>
+                    <form class="space-y-8 mt-4" onsubmit="event.preventDefault();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-3">
+                                <label class="block text-sm font-bold text-text-light dark:text-white ml-1"
+                                    for="name">Name</label>
+                                <input
+                                    class="neu-input w-full rounded-xl px-5 py-4 text-text-light dark:text-white placeholder-gray-400 font-medium"
+                                    id="name" placeholder="Jane Doe" type="text" />
+                            </div>
+                            <div class="space-y-3">
+                                <label class="block text-sm font-bold text-text-light dark:text-white ml-1"
+                                    for="email">Email
+                                    Address</label>
+                                <input
+                                    class="neu-input w-full rounded-xl px-5 py-4 text-text-light dark:text-white placeholder-gray-400 font-medium"
+                                    id="email" placeholder="jane@example.com" type="email" />
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="block text-sm font-bold text-text-light dark:text-white ml-1"
+                                for="message">Your
+                                Message</label>
+                            <textarea
+                                class="neu-input w-full rounded-xl px-5 py-4 text-text-light dark:text-white placeholder-gray-400 font-medium resize-none"
+                                id="message" placeholder="How can we help you today?" rows="5"></textarea>
+                        </div>
+                        <div class="pt-2">
+                            <button
+                                class="neu-btn-primary px-10 py-4 rounded-xl font-display font-bold text-lg tracking-tight flex items-center gap-3 w-full md:w-auto justify-center group"
+                                type="submit">
+                                <span>Send Message</span>
+                                <span
+                                    class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="lg:col-span-5 flex flex-col gap-8 mt-8 lg:mt-24">
+                    <div class="neu-card p-8 relative overflow-hidden group">
+                        <div
+                            class="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all duration-500">
+                        </div>
+                        <h3 class="text-2xl font-display font-bold text-text-light dark:text-white mb-6 relative z-10">
+                            Contact Info</h3>
+                        <div class="space-y-6 relative z-10">
+                            <div class="flex items-start gap-5">
+                                <div class="neu-icon-btn w-12 h-12 rounded-xl text-primary shrink-0">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-text-muted uppercase tracking-wider mb-1">Email</p>
+                                    <a class="text-text-light dark:text-white font-semibold hover:text-primary transition-colors"
+                                        href="mailto:hello@softblog.com">hello@softblog.com</a>
+                                    <p class="text-sm text-text-muted mt-0.5">Support 24/7</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-5">
+                                <div class="neu-icon-btn w-12 h-12 rounded-xl text-primary shrink-0">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-text-muted uppercase tracking-wider mb-1">Office
+                                    </p>
+                                    <p class="text-text-light dark:text-white font-semibold">123 Creative Studio</p>
+                                    <p class="text-sm text-text-muted mt-0.5">Design City, DC 20012</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="neu-card p-8 flex flex-col sm:flex-row gap-6 items-center justify-between">
+                        <div>
+                            <p class="text-text-light dark:text-white font-bold text-lg">Need quick help?</p>
+                            <p class="text-text-muted text-sm mt-1">Check our detailed FAQ section.</p>
+                        </div>
+                        <a aria-label="Go to FAQ"
+                            class="neu-icon-btn w-12 h-12 rounded-full text-text-light dark:text-white shrink-0 hover:text-primary"
+                            href="#">
+                            <span class="material-symbols-outlined">help</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-background-light dark:bg-background-dark py-12 px-4 border-t border-gray-200 dark:border-gray-800">
+        <div
+            class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-gray-500 dark:text-gray-400 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">architecture</span>
+                <span class="font-bold text-gray-700 dark:text-gray-200">SoftBlog</span>
+            </div>
+            <div class="flex gap-8">
+                <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms</a>
+                <a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Tw</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ig</span>
+                </button>
+                <button
+                    class="size-10 rounded-full flex items-center justify-center shadow-soft-light dark:shadow-soft-dark hover:text-primary transition-colors bg-background-light dark:bg-background-dark">
+                    <span class="text-xs font-bold">Ln</span>
+                </button>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-400">
+            © 2024 SoftBlog. All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>
